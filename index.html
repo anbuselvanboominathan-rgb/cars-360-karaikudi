@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cars 360° | Multi Brand Car Service Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8192C;
+    --dark-red: #B5000F;
+    --black: #0A0A0A;
+    --dark: #111214;
+    --card-bg: #161819;
+    --border: #242628;
+    --text: #E8E8E8;
+    --muted: #7A7D82;
+    --white: #FFFFFF;
+    --accent-yellow: #F5C518;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--dark-red) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(232,25,44,0.12) 0%, transparent 70%),
+      linear-gradient(135deg, #0A0A0A 0%, #111214 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5vw 0 8vw;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--red); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white);
+    padding: 14px 32px;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 5vw 4rem 0;
+  }
+
+  .hero-circle-wrap {
+    position: relative;
+    width: min(420px, 42vw);
+    aspect-ratio: 1;
+  }
+
+  .circle-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(232,25,44,0.25);
+    animation: rotate 20s linear infinite;
+  }
+  .circle-ring::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  .circle-ring-2 {
+    inset: 20px;
+    border-color: rgba(232,25,44,0.12);
+    animation-duration: 30s;
+    animation-direction: reverse;
+  }
+
+  .circle-center {
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a1c1e 0%, #0d0e10 100%);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .circle-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+
+  .circle-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .circle-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Floating badges */
+  .float-badge {
+    position: absolute;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 10px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    animation: float 4s ease-in-out infinite;
+  }
+  .float-badge span { display: block; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .fb-1 { top: 10%; left: -5%; animation-delay: 0s; }
+  .fb-2 { bottom: 15%; right: -8%; animation-delay: 2s; }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    background: var(--red);
+    padding: 1rem 5vw;
+    display: flex;
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-desc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-title .dim { color: var(--muted); }
+
+  .section-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--dark); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    padding: 2rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.25s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.3s ease;
+  }
+  .service-card:hover { background: #1c1e20; }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.15); }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    transition: color 0.2s;
+  }
+  .service-card:hover .service-name { color: var(--white); }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+  }
+
+  .why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+  .why-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .why-card:hover::after { transform: scaleX(1); }
+
+  .why-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+  .why-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 0.4rem; }
+  .why-text { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+  /* ─── BRANDS ─── */
+  #brands { background: var(--dark); text-align: center; }
+
+  .brands-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .brand-chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    background: var(--card-bg);
+    transition: all 0.2s;
+  }
+  .brand-chip:hover { color: var(--white); border-color: var(--red); background: rgba(232,25,44,0.06); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: start;
+  }
+
+  .contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .contact-icon-box {
+    width: 44px; height: 44px;
+    background: rgba(232,25,44,0.1);
+    border: 1px solid rgba(232,25,44,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--red); }
+  .form-group select option { background: var(--card-bg); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 15px 32px;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--dark-red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 2rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--red); }
+
+  /* ─── HAMBURGER MENU ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    padding: 1.5rem 5vw 2rem;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--white); }
+  .mobile-menu .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 12px 20px;
+    text-align: center;
+    border: none;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  /* ─── BOOKING SUCCESS ─── */
+  .booking-success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    gap: 1rem;
+  }
+  .booking-success .success-icon { font-size: 3rem; }
+  .booking-success h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .booking-success p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .booking-success .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: filter 0.2s;
+  }
+  .booking-success .wa-btn:hover { filter: brightness(1.1); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-content { padding: 4rem 5vw 2rem; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { padding: 2rem 5vw 4rem; }
+    .hero-circle-wrap { width: min(320px, 70vw); }
+    #why { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 600px) {
+    .why-features { grid-template-columns: 1fr; }
+    .fb-1, .fb-2 { display: none; }
+    nav { padding: 0 4vw; }
+    section { padding: 4rem 4vw; }
+    .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
+    .section-title { font-size: clamp(2rem, 9vw, 3.5rem); }
+    .stats-strip { gap: 1.5rem; padding: 1.2rem 4vw; }
+    .stat-num { font-size: 1.6rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea { font-size: 16px; /* prevents iOS zoom */ }
+    footer { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+    .footer-links { flex-wrap: wrap; gap: 1rem; }
+  }
+
+  @media (max-width: 400px) {
+    .hero-title { font-size: clamp(2.5rem, 16vw, 3.5rem); }
+    .hero-circle-wrap { width: min(260px, 80vw); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--red);
+    padding: 10px 0;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    padding: 0 2rem;
+    flex-shrink: 0;
+  }
+  .marquee-sep { color: rgba(255,255,255,0.4); padding: 0 0.5rem; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Cars<span>360°</span> <span class="nav-badge">Multi Brand Service</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#contact" class="nav-cta">Book Service</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" class="mobile-nav-link">Services</a>
+  <a href="#why" class="mobile-nav-link">Why Us</a>
+  <a href="#brands" class="mobile-nav-link">Brands</a>
+  <a href="#contact" class="nav-cta mobile-nav-link">Book Service</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Multi Brand Car Service Centre</div>
+    <h1 class="hero-title">
+      CARS<br>
+      <span class="accent">360°</span><br>
+      SERVICE
+    </h1>
+    <p class="hero-sub">Complete automotive care under one roof. From diagnostics to full restoration — we handle every make, every model, with precision and care.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book a Service</a>
+      <a href="#services" class="btn-ghost">
+        View Services
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-circle-wrap">
+      <div class="circle-ring"></div>
+      <div class="circle-ring circle-ring-2"></div>
+      <div class="circle-center">
+        <span class="circle-icon">🔧</span>
+        <div class="circle-num">38+</div>
+        <div class="circle-label">Services Available</div>
+      </div>
+      <div class="float-badge fb-1">
+        Expert Technicians
+        <span>Certified Mechanics</span>
+      </div>
+      <div class="float-badge fb-2">
+        All Brands Welcome
+        <span>Every Make & Model</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">38+</div>
+    <div class="stat-desc">Services Offered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-desc">Multi-Brand</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">360°</div>
+    <div class="stat-desc">Full Coverage</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-desc">Emergency Support</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track">
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">OUR <span class="dim">SERVICES</span></h2>
+      <p class="section-sub">Comprehensive automotive solutions for every car and every condition.</p>
+    </div>
+  </div>
+  <div class="services-grid" id="services-grid">
+    <!-- Filled by JS -->
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">TRUSTED<br><span class="dim">EXPERTISE</span></h2>
+    <p class="section-sub">We combine technical skill, modern equipment, and a genuine passion for cars to deliver service you can count on every time.</p>
+  </div>
+  <div class="why-features">
+    <div class="why-card reveal">
+      <span class="why-icon">🏆</span>
+      <div class="why-title">Expert Technicians</div>
+      <p class="why-text">Highly trained mechanics with hands-on experience across all major vehicle brands and models.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🔬</span>
+      <div class="why-title">Advanced Diagnostics</div>
+      <p class="why-text">State-of-the-art diagnostic tools to identify issues precisely and quickly before they worsen.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">Fast Turnaround</div>
+      <p class="why-text">Efficient workflows and well-stocked parts inventory mean less downtime for you and your vehicle.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💎</span>
+      <div class="why-title">Quality Guaranteed</div>
+      <p class="why-text">We use only quality-approved parts and back every repair with a service warranty you can trust.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🚗</span>
+      <div class="why-title">All Brands</div>
+      <p class="why-text">Whether it's a Japanese daily driver or a classic European — we service every make and model.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Transparent Pricing</div>
+      <p class="why-text">No hidden fees or surprise charges. Clear estimates upfront so you always know what you're paying for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="reveal">
+  <div class="section-label" style="justify-content:center;">Brands We Service</div>
+  <h2 class="section-title" style="text-align:center;">ALL MAKES &amp; <span class="dim">MODELS</span></h2>
+  <p class="section-sub" style="margin:0 auto 2.5rem; text-align:center;">From mainstream to premium, we've got every brand covered.</p>
+  <div class="brands-row" id="brands-row"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">BOOK A<br><span class="dim">SERVICE</span></h2>
+    <p class="section-sub">Schedule your car service appointment or drop us a message — we'll get back to you promptly.</p>
+    <div class="contact-info-block">
+      <div class="contact-item">
+        <div class="contact-icon-box">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Cars 360° (Multi brand car Service Centre)<br>Indian oil petrol Bunk, Thanthai periya Nagar,chidambaram Vishalakshi Matriculation School Back side,3rd St,opp.Road,Burma colony,Karaikudi,Tamil Nadu 630002</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 7200207280</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon – Sat: Open 24 Hours<br>Sunday: Holiday </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal" id="booking-form-wrap">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="f-name" placeholder="Full Name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="f-phone" placeholder="+91 00000 00000" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Car Brand *</label>
+        <input type="text" id="f-brand" placeholder="e.g. Toyota, Honda" required>
+      </div>
+      <div class="form-group">
+        <label>Car Model *</label>
+        <input type="text" id="f-model" placeholder="e.g. Innova, City" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Preferred Date *</label>
+      <input type="date" id="f-date" required>
+    </div>
+    <div class="form-group">
+      <label>Service Required *</label>
+      <select id="f-service" required>
+        <option value="">Select a service...</option>
+        <option>Engine Repair</option>
+        <option>Electrical Repair</option>
+        <option>A/C Services</option>
+        <option>Vehicle Diagnostics</option>
+        <option>Oil Change</option>
+        <option>Brakes</option>
+        <option>Tire Services</option>
+        <option>Body Repairs</option>
+        <option>Car Painting</option>
+        <option>Auto Detailing</option>
+        <option>Transmission Repair</option>
+        <option>Steering & Suspension</option>
+        <option>General Maintenance</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (Optional)</label>
+      <textarea id="f-message" placeholder="Describe your car issue or any additional details..."></textarea>
+    </div>
+    <div id="form-error" style="color:#E8192C;font-size:0.85rem;display:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.05em;">⚠ Please fill in all required fields.</div>
+    <button class="form-submit" id="book-btn" onclick="submitBooking()">Book Appointment via WhatsApp →</button>
+
+    <!-- Success state -->
+    <div class="booking-success" id="booking-success">
+      <div class="success-icon">✅</div>
+      <h3>BOOKING SENT!</h3>
+      <p>Your appointment request has been sent to <strong>Cars 360°</strong> via WhatsApp.<br>We'll confirm your slot shortly.</p>
+      <a id="wa-link" href="#" target="_blank" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Open WhatsApp Chat
+      </a>
+      <button onclick="resetForm()" style="background:none;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;cursor:pointer;margin-top:0.5rem;">Book Another →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cars<span>360°</span></div>
+  <div class="footer-copy">© 2025 Cars 360° Multi Brand Car Service Centre. All rights reserved.</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // ── SERVICES DATA ──
+  const services = [
+    { icon: "🔧", name: "Engine Repair", desc: "Complete engine diagnostics and repair for all makes." },
+    { icon: "⚡", name: "Electrical", desc: "Full vehicle electrical system repair and rewiring." },
+    { icon: "💨", name: "Exhaust", desc: "Exhaust system checks, repairs and replacements." },
+    { icon: "🌬️", name: "Air & Cabin Filter", desc: "Air filter and cabin filter replacement service." },
+    { icon: "❄️", name: "A/C Filter Replacement", desc: "AC filter cleaning and replacement for fresh air." },
+    { icon: "🌡️", name: "A/C Installation & Repair", desc: "Full AC unit installation and expert repair." },
+    { icon: "🧊", name: "A/C Services", desc: "Gas refill, leak checks and full AC servicing." },
+    { icon: "💧", name: "Air Conditioning", desc: "Comprehensive air conditioning overhaul and service." },
+    { icon: "⚙️", name: "Auto Engine Tuning", desc: "Engine tuning for peak performance and efficiency." },
+    { icon: "🔩", name: "Tune-up Service", desc: "Complete tune-up to keep your engine running smooth." },
+    { icon: "🚗", name: "Body Repairs", desc: "Dent removal, panel beating and body restoration." },
+    { icon: "🛠️", name: "Body & Trim", desc: "Exterior trim repair and body panel replacement." },
+    { icon: "🔗", name: "Chassis Repair", desc: "Frame and chassis alignment and repair services." },
+    { icon: "⛽", name: "Transmission", desc: "Automatic and manual transmission overhaul and repair." },
+    { icon: "✨", name: "Car Waxing", desc: "Hand wax and polish for a long-lasting shine." },
+    { icon: "🎨", name: "Car Painting", desc: "Full body and spot painting with premium finishes." },
+    { icon: "🔄", name: "Carburetor Cleaning", desc: "Deep-clean carburetor service to restore fuel efficiency." },
+    { icon: "💻", name: "Vehicle Diagnostics", desc: "Advanced OBD scanning and full vehicle health checks." },
+    { icon: "🪑", name: "Upholstery & Interior", desc: "Seat and interior restoration to showroom quality." },
+    { icon: "🛑", name: "Brakes", desc: "Pad, disc, and drum brake replacement and bleeding." },
+    { icon: "🏎️", name: "Vehicle Modifications", desc: "Custom upgrades and performance modifications." },
+    { icon: "🪟", name: "Auto Glass Repair", desc: "Windscreen and window chip repair and replacement." },
+    { icon: "🔍", name: "Auto Engine Diagnostic", desc: "Precision engine diagnostics using latest tools." },
+    { icon: "🦠", name: "Rust Repair", desc: "Rust treatment, removal and anti-corrosion coating." },
+    { icon: "🏮", name: "Tire Pressure Testing", desc: "TPMS calibration and tyre pressure diagnostics." },
+    { icon: "🌀", name: "Tire Air Pump", desc: "Quick tyre inflation and pressure top-up service." },
+    { icon: "⚙️", name: "Drivetrain Repair", desc: "Driveshaft, axle and differential repair service." },
+    { icon: "🌡️", name: "Temperature Check", desc: "Coolant system and engine temperature diagnostics." },
+    { icon: "🛢️", name: "Oil Change", desc: "Engine oil and filter change with multi-point check." },
+    { icon: "🏛️", name: "Classic Cars", desc: "Specialist restoration and care for classic vehicles." },
+    { icon: "🖌️", name: "Painting", desc: "Panel painting, touch-up and full respray services." },
+    { icon: "🔌", name: "Electrical Repair", desc: "Fault tracing and repair of all electrical systems." },
+    { icon: "🔋", name: "Battery", desc: "Battery test, replacement and charging system check." },
+    { icon: "💡", name: "Lighting Repair", desc: "Headlight, tail light and interior lighting repairs." },
+    { icon: "🧽", name: "Auto Detailing", desc: "Deep clean interior and exterior detailing packages." },
+    { icon: "🔧", name: "General Maintenance", desc: "Scheduled maintenance and full-service packages." },
+    { icon: "🔄", name: "Steering & Suspension", desc: "Steering rack, shocks and suspension repair." },
+    { icon: "🎯", name: "Steering Wheel Repair", desc: "Steering wheel restoration, rewrap and alignment." },
+  ];
+
+  const brands = [
+    "Maruti Suzuki","Hyundai","Tata","Mahindra","Honda","Toyota","Ford",
+    "Volkswagen","Skoda","Kia","MG","Renault","Nissan","Jeep","Mercedes-Benz",
+    "BMW","Audi","Volvo","Land Rover","Jaguar","Fiat","Mitsubishi","Chevrolet",
+    "Classic Cars","All Makes"
+  ];
+
+  // Render services
+  const grid = document.getElementById('services-grid');
+  services.forEach(s => {
+    grid.innerHTML += `
+      <div class="service-card reveal">
+        <span class="service-icon">${s.icon}</span>
+        <div class="service-name">${s.name}</div>
+        <p class="service-desc">${s.desc}</p>
+      </div>`;
+  });
+
+  // Render brands
+  const br = document.getElementById('brands-row');
+  brands.forEach(b => { br.innerHTML += `<div class="brand-chip">${b}</div>`; });
+
+  // Marquee
+  const marqueeItems = services.map(s => `<span class="marquee-item">${s.icon} ${s.name} <span class="marquee-sep">·</span></span>`).join('');
+  const track = document.getElementById('marquee-track');
+  track.innerHTML = marqueeItems + marqueeItems;
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── HAMBURGER MENU ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ── WHATSAPP BOOKING ──
+  const WA_NUMBER = '917200207280'; // +91 7200207280
+
+  function submitBooking() {
+    const name    = document.getElementById('f-name').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const brand   = document.getElementById('f-brand').value.trim();
+    const model   = document.getElementById('f-model').value.trim();
+    const date    = document.getElementById('f-date').value.trim();
+    const service = document.getElementById('f-service').value.trim();
+    const message = document.getElementById('f-message').value.trim();
+    const errBox  = document.getElementById('form-error');
+
+    if (!name || !phone || !brand || !model || !date || !service) {
+      errBox.style.display = 'block';
+      return;
+    }
+    errBox.style.display = 'none';
+
+    const text = [
+      `🚗 *NEW SERVICE BOOKING - Cars 360°*`,
+      ``,
+      `👤 *Name:* ${name}`,
+      `📞 *Phone:* ${phone}`,
+      `🚘 *Car:* ${brand} ${model}`,
+      `📅 *Preferred Date:* ${date}`,
+      `🔧 *Service:* ${service}`,
+      message ? `📝 *Notes:* ${message}` : '',
+      ``,
+      `_Sent via Cars360 website_`
+    ].filter(Boolean).join('\n');
+
+    const waURL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    document.getElementById('wa-link').href = waURL;
+
+    // Show success, hide form fields
+    const fields = document.querySelectorAll('#booking-form-wrap .form-row, #booking-form-wrap .form-group, #book-btn');
+    fields.forEach(el => el.style.display = 'none');
+    document.getElementById('booking-success').style.display = 'flex';
+
+    // Auto-open WhatsApp
+    window.open(waURL, '_blank');
+  }
+
+  function resetForm() {
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-brand').value = '';
+    document.getElementById('f-model').value = '';
+    document.getElementById('f-date').value = '';
+    document.getElementById('f-service').value = '';
+    document.getElementById('f-message').value = '';
+    document.getElementById('booking-success').style.display = 'none';
+    const fields = document.querySelectorAll('#booking-form-wrap .form-row, #booking-form-wrap .form-group, #book-btn');
+    fields.forEach(el => el.style.display = '');
+  }
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').setAttribute('min', today);
+</script>
+</body>
+</html>
